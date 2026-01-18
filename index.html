@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLASS GREAT - Premium Oynalar Ishlab Chiqarish</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0a3d62;
+            --primary-dark: #08243a;
+            --accent-turquoise: #00cec9;
+            --accent-green: #00b894;
+            --accent-gold: #fdcb6e;
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --bg-light: #f5f6fa;
+            --bg-white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animatsiyalar */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(0, 206, 201, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(0, 206, 201, 0.8); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, rgba(10, 61, 98, 0.95), rgba(8, 36, 58, 0.95));
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            padding: 15px 5%;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(45deg, #00cec9, #00b894, #fdcb6e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            position: relative;
+            padding: 8px 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #00cec9, #fdcb6e);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-link:hover {
+            color: #fdcb6e;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .contact-btn {
+            background: linear-gradient(135deg, #00cec9, #00b894);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 206, 201, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .contact-btn:hover::before {
+            left: 100%;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 206, 201, 0.6);
+            animation: glow 2s infinite;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 5% 100px;
+            background: linear-gradient(135deg, #0a3d62 0%, #1e5799 100%);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            color: white;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" opacity="0.1"><path d="M0 0h1200v1200H0z" fill="none"/><path d="M600 300c0-165 135-300 300-300v600c0 165-135 300-300 300S300 1065 0 900V600c0-165 135-300 300-300z" fill="white"/></svg>');
+            opacity: 0.1;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 25px;
+            background: linear-gradient(45deg, #fdcb6e, #00cec9, white);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeIn 1s ease-out;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-features {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 60px;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 220px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(253, 203, 110, 0.4);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #00cec9, #00b894);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 5px 15px rgba(0, 206, 201, 0.4);
+        }
+
+        .feature-text {
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        /* Mahsulotlar */
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin: 100px 0 60px;
+            color: var(--primary-dark);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #00cec9, #fdcb6e);
+            border-radius: 2px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 0 5% 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: var(--bg-white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+            border: 2px solid #00cec9;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .product-specs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .spec-item {
+            background: linear-gradient(135deg, #00cec9, #00b894);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 500;
+            box-shadow: 0 3px 10px rgba(0, 206, 201, 0.3);
+        }
+
+        /* Oyna turlari */
+        .glass-types {
+            background: linear-gradient(135deg, #e8f4f8 0%, #d4e7f0 100%);
+            padding: 80px 5%;
+            position: relative;
+        }
+
+        .glass-types::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #00cec9, #fdcb6e, #00b894);
+        }
+
+        .glass-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border: 1px solid #00cec9;
+            background: white;
+        }
+
+        .glass-icon {
+            font-size: 35px;
+            color: #00cec9;
+            margin-bottom: 15px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(0, 206, 201, 0.1), rgba(0, 184, 148, 0.05));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .glass-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 5%;
+            background: linear-gradient(135deg, #0a3d62 0%, #1e5799 100%);
+            color: white;
+            position: relative;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #00cec9, #fdcb6e, #00b894);
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            align-items: center;
+        }
+
+        .contact-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            background: linear-gradient(45deg, #fdcb6e, #00cec9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-detail:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(10px);
+            border: 1px solid rgba(253, 203, 110, 0.3);
+        }
+
+        .phone-number {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fdcb6e;
+            text-decoration: none;
+            display: block;
+            margin-top: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .phone-number:hover {
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #08243a 0%, #0a3d62 100%);
+            color: white;
+            padding: 50px 5% 20px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #00cec9, #fdcb6e, #00b894);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #fdcb6e, #00cec9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-links h3 {
+            color: #fdcb6e;
+            margin-bottom: 15px;
+            font-size: 18px;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .footer-links h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, #00cec9, #fdcb6e);
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            display: block;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #fdcb6e;
+            transform: translateX(5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .contact-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .products {
+                grid-template-columns: 1fr;
+            }
+            
+            .feature-item {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">GLASS GREAT</a>
+            
+            <div class="nav-links">
+                <a href="#home" class="nav-link">BOSH SAHIFA</a>
+                <a href="#products" class="nav-link">MAHSULOTLAR</a>
+                <a href="#types" class="nav-link">OYNA TURLARI</a>
+                <a href="#contact" class="nav-link">ALOQA</a>
+                <a href="tel:+998975987007" class="contact-btn">
+                    <i class="fas fa-phone-alt"></i>
+                    BOG'LANISH
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1 class="hero-title">
+            ZAMONAVIY OYNALAR<br>ISHLAB CHIQARISH
+        </h1>
+        <p class="hero-subtitle">
+            10 yillik tajriba, zamonaviy texnologiyalar va eng yuqori sifat. Bizda HAR QANDAY turdagi oynalar ishlab chiqariladi
+        </p>
+        
+        <div class="hero-features">
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                <div class="feature-text">10+ Yillik Tajriba</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <div class="feature-text">Zamonaviy Usullar</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="feature-text">Kafolatli Sifat</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <h2 class="section-title" id="products">BIZNING MAHSULOTLAR</h2>
+    <div class="products">
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                 alt="Deraza oynalari" class="product-image">
+            <div class="product-info">
+                <h3 class="product-title">Deraza Oynalari</h3>
+                <p>Har qanday o'lcham va shaklda yuqori sifatli deraza oynalari.</p>
+                <div class="product-specs">
+                    <span class="spec-item">Energiya tejovchi</span>
+                    <span class="spec-item">Shovqin izolyatsiyasi</span>
+                    <span class="spec-item">Xavfsizlik</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                 alt="Oynadan qilingan mebellar" class="product-image">
+            <div class="product-info">
+                <h3 class="product-title">Oynadan Qilingan Mebellar</h3>
+                <p>Zamonaviy interyerlar uchun chiroyli va mustahkam oynadan qilingan mebellar.</p>
+                <div class="product-specs">
+                    <span class="spec-item">Tempered shisha</span>
+                    <span class="spec-item">Har qanday dizayn</span>
+                    <span class="spec-item">Mustahkamlik</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://frankfurt.apollo.olxcdn.com/v1/files/57w0i7weuqw-UZ/image" 
+                 alt="Vitraj oynalar" class="product-image">
+            <div class="product-info">
+                <h3 class="product-title">Vitraj Oynalar</h3>
+                <p>Laminatsiyalangan, temperlangan, rangli va bezakli vitraj oynalar.</p>
+                <div class="product-specs">
+                    <span class="spec-item">Laminatsiyalangan</span>
+                    <span class="spec-item">Temperlangan</span>
+                    <span class="spec-item">Yong'inga chidamli</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Glass Types Section -->
+    <section class="glass-types" id="types">
+        <h2 class="section-title">OYNA TURLARI</h2>
+        <div class="glass-grid">
+            <div class="glass-card">
+                <div class="glass-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <h3 class="glass-title">Binolar Uchun Oynalar</h3>
+                <p>Ofis binolari, savdo markazlari, mehmonxonalar uchun maxsus oynalar.</p>
+            </div>
+
+            <div class="glass-card">
+                <div class="glass-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <h3 class="glass-title">Uy-joy Uchun Oynalar</h3>
+                <p>Energiya tejovchi, shovqin izolyatsiyali va xavfsizlik oynalari.</p>
+            </div>
+
+            <div class="glass-card">
+                <div class="glass-icon">
+                    <i class="fas fa-industry"></i>
+                </div>
+                <h3 class="glass-title">Sanoat Oynalari</h3>
+                <p>Zavod, omborlar va texnik inshootlar uchun yuqori chidamli oynalar.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2 class="contact-title">BIZ BILAN BOG'LANING</h2>
+                <p style="font-size: 1.2rem; opacity: 0.9; margin-bottom: 30px;">
+                    Oynalar bo'yicha har qanday masalada bizga murojaat qiling. O'sha zahotda javob beramiz.
+                </p>
+                
+                <div class="contact-detail">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div>
+                        <h3>TELEFON RAQAMLAR</h3>
+                        <a href="tel:+998975987007" class="phone-number">+998 (97) 598-70-07</a>
+                        <a href="tel:+998335987007" class="phone-number">+998 (33) 598-70-07</a>
+                    </div>
+                </div>
+                
+                <div class="contact-detail">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <h3>BIZNING MANZIL</h3>
+                        <p style="font-size: 1.1rem; margin-top: 5px;">
+                            Jizzax viloyati, Nurliobod mahallasi<br>
+                            Toshkent ko'chasi kichik sanoat hududi<br>
+                            Ish vaqti: 8:00 - 18:00 (Dushanba - Shanba)
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-info">
+                <div style="background: white; padding: 10px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); border: 2px solid #00cec9;">
+                    <img src="https://static.vecteezy.com/system/resources/thumbnails/041/903/765/small/service-man-installing-window-with-measure-tape-photo.jpg" 
+                         alt="Service man installing window" style="width: 100%; border-radius: 10px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <div class="footer-logo">GLASS GREAT</div>
+                <p style="opacity: 0.7; line-height: 1.8;">
+                    O'zbekistonning yetakchilaridan biri oyna ishlab chiqaruvchisi. 10 yildan ortiq tajriba, zamonaviy texnologiyalar va eng yuqori sifat standartlari.
+                </p>
+            </div>
+            
+            <div class="footer-links">
+                <h3>TEZ HAVOLALAR</h3>
+                <a href="#home">Bosh Sahifa</a>
+                <a href="#products">Mahsulotlar</a>
+                <a href="#types">Oyna Turlari</a>
+                <a href="#contact">Aloqa</a>
+            </div>
+            
+            <div class="footer-links">
+                <h3>BIZNING XIZMATLAR</h3>
+                <a href="#">Deraza oynalari</a>
+                <a href="#">Oynadan qilingan mebellar</a>
+                <a href="#">Vitraj oynalar</a>
+                <a href="#">O'rnatish xizmati</a>
+            </div>
+            
+            <div class="footer-links">
+                <h3>ALOQA MA'LUMOTLARI</h3>
+                <a href="tel:+998975987007"><i class="fas fa-phone"></i> +998 (97) 598-70-07</a>
+                <a href="tel:+998335987007"><i class="fas fa-phone"></i> +998 (33) 598-70-07</a>
+                <a href="#"><i class="fas fa-map-marker-alt"></i> Jizzax viloyati, Nurliobod mahallasi</a>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            © 2024 GLASS GREAT - Premium Oynalar Ishlab Chiqarish. Barcha huquqlar himoyalangan.
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    const targetPosition = targetElement.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Hover efekti uchun
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.product-card, .feature-item, .glass-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = this.classList.contains('product-card') 
+                        ? 'translateY(-15px) scale(1.02)' 
+                        : 'translateY(-10px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // Telefon raqamlarga bosilganda
+            const phoneLinks = document.querySelectorAll('a[href^="tel:"]');
+            phoneLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+                        // Mobil qurilmalarda telefon qo'ng'irog'ini ochadi
+                        setTimeout(() => {
+                            window.location.href = this.href;
+                        }, 100);
+                    }
+                });
+            });
+        });
+
+        // Parallax efekti
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            
+            if (hero) {
+                const rate = scrolled * 0.3;
+                hero.style.backgroundPosition = `center ${rate}px`;
+            }
+        });
+    </script>
+</body>
+</html>
